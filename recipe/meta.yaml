@@ -1,5 +1,5 @@
 {% set name = "mbstrdecoder" %}
-{% set version = "1.1.2" %}
+{% set version = "1.1.5" %}
 
 
 package:
@@ -8,21 +8,21 @@ package:
 
 source:
   url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: c3a258e5e00192281eb774c00637f68d2d460854cea0c5c820aa241732aa0b51
+  sha256: 8cbfba26938befd8a35e3cc06ca0632f61320b7b2be7df32550b895e1725b1ce
 
 build:
   number: 0
-  noarch: python
-  script: {{ PYTHON }} -m pip install . -vv
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
 
 requirements:
   host:
+    - python
     - pip
-    - python >=3.5
-    - releasecmd
+    - setuptools >=64
+    - setuptools_scm >=8
   run:
-    - chardet >=3.0.4,<5
-    - python >=3.5
+    - python
+    - chardet >=3.0.4,<7
 
 test:
   imports:
@@ -35,9 +35,15 @@ test:
 about:
   home: https://github.com/thombashi/mbstrdecoder
   summary: multi-byte character string decoder
-  dev_url: https://github.com/thombashi/mbstrdecoder
+  description: |
+    mbstrdecoder is a Python library for multi-byte character string decoding.
+    It automatically detects the encoding of a given byte string and decodes it
+    into a Python string, supporting a wide range of multi-byte encodings.
   license: MIT
+  license_family: MIT
   license_file: LICENSE
+  doc_url: https://github.com/thombashi/mbstrdecoder
+  dev_url: https://github.com/thombashi/mbstrdecoder
 
 extra:
   recipe-maintainers:
